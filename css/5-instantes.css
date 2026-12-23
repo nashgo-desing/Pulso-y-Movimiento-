@@ -1,0 +1,9 @@
+.instantes { padding:5rem 8%; text-align:center; background:linear-gradient(rgba(13,11,14,.35),rgba(13,11,14,.35)), url('../imagenes/fondo-blur.jpg') center/cover; }
+.instantes h2 { color:var(--rosa); }
+.instantes figure { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-top:2rem; }
+.instantes figure:nth-of-type(2) { padding-left:18%; }
+.instantes figure:nth-of-type(3) { padding-left:6%; }
+.instantes img { width:65%; transition:.4s; }
+.instantes figure:hover img { transform:scale(1.04); filter:blur(2px); }
+figcaption { font:700 1.5rem 'Playfair Display',serif; padding:.3rem 1rem; background:rgba(13,11,14,.4); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+@media (max-width:700px) { .instantes figure { flex-direction:column; } .instantes figure:nth-of-type(n) { padding-left:0; } .instantes img { width:100%; } }

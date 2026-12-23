@@ -1,0 +1,41 @@
+/* ===== MOVIMIENTO BLUR =====
+   @keyframes describe la animación y "animation" la aplica. */
+
+/* 1. El título aparece desenfocado y se aclara */
+.inicio h1 { animation: enfocar 2s ease-out both; }
+@keyframes enfocar {
+  from { filter:blur(18px); opacity:0; transform:translateX(-60px); }
+  to   { filter:blur(0); opacity:1; transform:translateX(0); }
+}
+
+/* 2. Luces lila y rosa que flotan en la portada y el cierre */
+.inicio, .cierre { position:relative; overflow:hidden; }
+.inicio::before, .cierre::before {
+  content:""; position:absolute; top:15%; left:55%; width:300px; height:300px;
+  border-radius:50%; background:var(--lila); opacity:.45; filter:blur(80px);
+  pointer-events:none; animation: flotar 7s ease-in-out infinite alternate;
+}
+.cierre::before { background:white; left:10%; }
+@keyframes flotar {
+  to { transform:translate(-200px,120px) scale(1.4); background:var(--rosa); }
+}
+
+/* 3. La frase se balancea entre nítida y borrosa */
+.frase { animation: suspendido 5s ease-in-out infinite; }
+@keyframes suspendido {
+  50% { filter:blur(1.5px); letter-spacing:1px; }
+}
+
+/* 4. Las fotos de la galería se mecen dejando una estela */
+.instantes img { animation: estela 6s ease-in-out infinite; }
+.instantes figure:nth-of-type(2) img { animation-delay:2s; }
+.instantes figure:nth-of-type(3) img { animation-delay:4s; }
+@keyframes estela {
+  0%, 70%, 100% { transform:translateX(0); filter:blur(0); }
+  82% { transform:translateX(25px); filter:blur(5px); }
+}
+
+/* Si la persona pidió menos movimiento en su equipo, se apaga */
+@media (prefers-reduced-motion: reduce) {
+  .inicio h1, .inicio::before, .cierre::before, .frase, .instantes img { animation:none; }
+}

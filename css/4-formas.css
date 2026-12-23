@@ -1,0 +1,12 @@
+.formas { padding:5rem 8%; }
+.formas h2 { color:var(--lila); margin-bottom:3rem; }
+.tarjetas { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; }
+.tarjetas article { text-align:center; }
+.tarjetas img { width:100%; aspect-ratio:3/5; object-fit:cover; transition:filter .4s; }
+.tarjetas article:hover img { filter:blur(3px); }
+.tarjetas article div { position:relative; margin:-5rem .5rem 0; padding:1.5rem 1rem; background:rgba(233,213,255,.18); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
+@media (max-width:800px) { .tarjetas { grid-template-columns:1fr; max-width:400px; margin:auto; } }
+
+/* Videos */
+.tarjetas iframe { width:100%; aspect-ratio:16/9; border:0; margin:1rem 0 .5rem; }
+.tarjetas article > a { color:var(--lila); font-size:.9rem; }

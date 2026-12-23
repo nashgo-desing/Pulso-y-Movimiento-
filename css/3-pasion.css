@@ -1,0 +1,5 @@
+.pasion { display:grid; grid-template-columns:1fr 1.3fr; gap:6%; align-items:center; padding:6rem 8%; color:var(--negro); background:radial-gradient(circle at 80% 15%,var(--rosa),transparent 35%), var(--crema); }
+.pasion h3 { margin:2rem 0 .5rem; font-size:1.4rem; }
+.pasion p { max-width:55ch; }
+.frase { background:var(--rosa); color:var(--negro); text-align:center; font:italic clamp(1.4rem,3.5vw,2.4rem)/1.5 'Playfair Display',serif; padding:3.5rem 5%; }
+@media (max-width:700px) { .pasion { grid-template-columns:1fr; gap:2rem; } }
